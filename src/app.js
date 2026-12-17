@@ -9,6 +9,15 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// Trang gốc: giới thiệu nhanh các đường dẫn chính
+app.get('/', (_req, res) => {
+  res.json({
+    success: true,
+    message: 'API Trung tâm tin học',
+    endpoints: ['/health', '/api/center', '/api/courses'],
+  });
+});
+
 // Chức năng 1: kiểm tra trạng thái server
 app.get('/health', (_req, res) => {
   res.json({
